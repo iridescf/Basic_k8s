@@ -1,0 +1,44 @@
+
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  creationTimestamp: null
+  labels:
+    run: postgres
+  name: postgres
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      run: postgres
+  strategy: {}
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        run: postgres
+    spec:
+      containers:
+      - image: iridescf/db:v01
+        name: postgres
+        ports:
+        - containerPort: 5432
+        livenessProbe:
+          exec:
+            command:
+            - pg_isready
+            - -p
+            - "5432"
+            - -U
+            - postgres
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        env:
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: my-secret
+              key: POSTGRES_PASSWORD
+        resources: {}
+status: {}

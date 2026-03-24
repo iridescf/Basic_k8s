@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  creationTimestamp: null
+  labels:
+    run: gateway-service
+  name: gateway-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      run: gateway-service
+  strategy: {}
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        run: gateway-service
+    spec:
+      containers:
+      - image: iridescf/gateway:v02
+        name: gateway-service
+        ports:
+        - containerPort: 8087
+        livenessProbe:
+          tcpSocket:
+            port: 8087
+          initialDelaySeconds: 15
+          periodSeconds: 10
+        envFrom:
+          - configMapRef:
+              name: conf-gateway
+          - secretRef:
+              name: my-secret
+        resources: {}
+status: {}
+
+---

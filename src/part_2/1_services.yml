@@ -1,0 +1,195 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  creationTimestamp: null
+  labels:
+    run: session-service
+  name: session-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      run: session-service
+  strategy: {}
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        run: session-service
+    spec:
+      containers:
+      - image: iridescf/session-serv:v02
+        name: session-service
+        ports:
+        - containerPort: 8081
+        livenessProbe:
+          tcpSocket:
+            port: 8081
+          initialDelaySeconds: 15
+          periodSeconds: 10
+        envFrom:
+          - configMapRef:
+              name: conf-sess
+          - secretRef:
+              name: my-secret
+        resources: {}
+status: {}
+
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  creationTimestamp: null
+  labels:
+    run: hotel-service
+  name: hotel-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      run: hotel-service
+  strategy: {}
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        run: hotel-service
+    spec:
+      containers:
+      - image: iridescf/hotel-serv:v02
+        name: hotel-service
+        ports:
+        - containerPort: 8082
+        livenessProbe:
+          tcpSocket:
+            port: 8082
+          initialDelaySeconds: 15
+          periodSeconds: 10
+        envFrom:
+          - configMapRef:
+              name: conf-hotel
+          - secretRef:
+              name: my-secret
+        resources: {}
+status: {}
+
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  creationTimestamp: null
+  labels:
+    run: payment-service
+  name: payment-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      run: payment-service
+  strategy: {}
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        run: payment-service
+    spec:
+      containers:
+      - image: iridescf/payment-serv:v02
+        name: payment-service
+        ports:
+        - containerPort: 8084
+        livenessProbe:
+          tcpSocket:
+            port: 8084
+          initialDelaySeconds: 15
+          periodSeconds: 10
+        envFrom:
+          - configMapRef:
+              name: conf-payment
+          - secretRef:
+              name: my-secret
+        resources: {}
+status: {}
+
+---
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  creationTimestamp: null
+  labels:
+    run: loyalty-service
+  name: loyalty-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      run: loyalty-service
+  strategy: 
+    type: Recreate
+    # type: RollingUpdate
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        run: loyalty-service
+    spec:
+      containers:
+      - image: iridescf/loyalty-serv:v03-do10 #iridescf/loyalty-serv:v03-do10 iridescf/loyalty-serv:v02
+        name: loyalty-service
+        ports:
+        - containerPort: 8085
+        livenessProbe:
+          tcpSocket:
+            port: 8085
+          initialDelaySeconds: 15
+          periodSeconds: 10
+        envFrom:
+          - configMapRef:
+              name: conf-loyalty
+          - secretRef:
+              name: my-secret
+        resources: {}
+status: {}
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  creationTimestamp: null
+  labels:
+    run: report-service
+  name: report-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      run: report-service
+  strategy: {}
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        run: report-service
+    spec:
+      containers:
+      - image: iridescf/report-serc:v02
+        name: report-service
+        ports:
+        - containerPort: 8086
+        livenessProbe:
+          tcpSocket:
+            port: 8086
+          initialDelaySeconds: 15
+          periodSeconds: 10
+        envFrom:
+          - configMapRef:
+              name: conf-report
+          - secretRef:
+              name: my-secret
+        resources: {}
+status: {}
+
+---

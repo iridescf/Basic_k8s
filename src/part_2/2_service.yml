@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  creationTimestamp: null
+  labels:
+    run: booking-service
+  name: booking-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      run: booking-service
+  strategy: {}
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        run: booking-service
+    spec:
+      containers:
+      - image: iridescf/booking:v04
+        name: booking-service
+        ports:
+        - containerPort: 8083
+        livenessProbe:
+          tcpSocket:
+            port: 8083
+          initialDelaySeconds: 15
+          periodSeconds: 10
+        envFrom:
+          - configMapRef:
+              name: conf-booking
+          - secretRef:
+              name: my-secret
+        resources: {}
+status: {}
+
+---
+
